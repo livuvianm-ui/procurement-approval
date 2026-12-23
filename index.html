@@ -10,7 +10,7 @@
 </style>
 </head>
 <body>
-<section id="login" class="login"><div class="login-card"><div class="brand-mark">採</div><h1>工務採購管理</h1><p>合約標單 · 叫料 · 簽核</p><form id="login-form"><label>公司帳號<input type="email" id="email" required autocomplete="username" placeholder="name@company.com"></label><label>密碼<input type="password" id="password" required autocomplete="current-password"></label><button class="primary" type="submit" id="login-btn">登入系統</button><div id="login-error" role="alert" class="error"></div></form><p class="small">僅限已開通權限的員工使用。</p></div></section>
+<section id="login" class="login"><div class="login-card"><div class="brand-mark">採</div><h1>工務採購管理</h1><p>合約標單 · 叫料 · 簽核</p><form id="login-form"><label>公司帳號<input type="email" id="email" required autocomplete="username" placeholder="name@company.com"></label><label>密碼<input type="password" id="password" required autocomplete="current-password"></label><button class="primary" type="submit" id="login-btn">登入系統</button><div id="login-error" role="alert" class="error"></div><button id="recover" type="button" class="secondary">忘記密碼</button></form><form id="setup-form" hidden><h2>設定個人登入密碼</h2><label>新密碼（至少 12 字元）<input id="new-password" type="password" minlength="12" required autocomplete="new-password"></label><label>再輸入一次<input id="confirm-password" type="password" minlength="12" required autocomplete="new-password"></label><button type="submit" id="set-password" class="primary">儲存密碼</button><div id="setup-error" role="alert" class="error"></div><button id="cancel-setup" type="button" class="secondary">取消並返回登入</button></form><p class="small">僅限已開通權限的員工使用。</p></div></section>
 <section id="workspace" hidden>
 <aside class="sidebar">
 <div class="brand"><span class="brand-mark">採</span><div><strong>工務採購管理</strong><small>合約標單管理</small></div></div>
@@ -24,9 +24,8 @@
 </main></section>
 <dialog id="action-dialog"><form id="action-form"><h2 id="dialog-title"></h2><p id="dialog-detail"></p><label id="qty-field" hidden>採購確認數量<input type="number" min="0.001" max="1000000000" step="0.001" id="action-qty"></label><label id="note-field">備註<textarea id="action-note" maxlength="2000"></textarea></label><label id="ref-field" hidden>叫貨單號／廠商（選填）<input id="action-ref" maxlength="200"></label><div id="dialog-warning" class="error"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel-action">取消</button><button type="submit" class="primary" id="confirm-action">確認</button></div></form></dialog>
 <script>
-// Only a public Supabase project URL and publishable/anon key belong here.
-// NEVER put service_role, secret keys, staff emails, the workbook or its data here.
-window.PROCUREMENT_CONFIG = { projectUrl: "", publicKey: "" };
+// Public browser key only; protected data lives behind the guarded API.
+window.PROCUREMENT_CONFIG = { projectUrl: "https://yiqgvsblxedaqarnwcwv.supabase.co", publicKey: "sb_publishable_uRyljQ1LWfK7a3x4f1tijg_qBNGU_eq" };
 
 </script>
 <script>
@@ -162,6 +161,34 @@ $("content").addEventListener("click",async e=>{
 $("action-qty").addEventListener("input",()=>{if(!action||action.a!=="confirm")return;const x=item(action.r.item_id),delta=amount(over(x)-n(action.r.requested_qty)+n($("action-qty").value));$("dialog-warning").textContent=delta>0?"注意：確認後預計超額 "+fmt(delta)+" "+(x.unit||""):"";});
 $("cancel-action").addEventListener("click",()=>{$("action-dialog").close();action=null;});
 $("action-form").addEventListener("submit",async e=>{e.preventDefault();if(!action||busy)return;busy=true;$("confirm-action").disabled=true;try{let {r,a}=action;await rpc("procurement_action",{p_id:r.id,p_action:a,p_qty:a==="confirm"?Number($("action-qty").value):null,p_note:$("action-note").value,p_order_ref:$("action-ref").value});$("action-dialog").close();action=null;await load();msg("操作完成，已記錄登入者與伺服器時間。");}catch(err){$("dialog-warning").textContent=err.message;}finally{busy=false;$("confirm-action").disabled=false;}});
+
+function showLogin(){ $("setup-form").hidden=true; $("login-form").hidden=false; $("new-password").value=""; $("confirm-password").value=""; $("setup-error").textContent=""; }
+$("recover").addEventListener("click",async()=>{
+ if(!$("email").checkValidity()){ $("email").reportValidity();return; }
+ try{
+  await request("/auth/v1/recover","POST",{email:$("email").value},"");
+  $("login-error").textContent="若帳號已開通，系統將寄出重設密碼通知。";
+ }catch(e){$("login-error").textContent="目前無法寄出通知，請聯絡管理者。";}
+});
+$("cancel-setup").addEventListener("click",()=>{logout();showLogin()});
+$("setup-form").addEventListener("submit",async e=>{
+ e.preventDefault();let p=$("new-password").value;
+ if(p!==$("confirm-password").value){$("setup-error").textContent="兩次密碼不一致";return;}
+ $("set-password").disabled=true;
+ try{
+  await request("/auth/v1/user","PUT",{password:p});
+  try{await request("/auth/v1/logout","POST");}catch{}
+  logout();showLogin();$("login-error").textContent="密碼設定完成，請重新登入。";
+ }catch(e){$("setup-error").textContent="設定失敗："+e.message;}finally{$("set-password").disabled=false;}
+});
+const hash=new URLSearchParams(location.hash.slice(1));
+if(hash.has("access_token")&&(hash.get("type")==="invite"||hash.get("type")==="recovery")){
+ session.token=hash.get("access_token");session.refresh=hash.get("refresh_token")||"";session.expires=Date.now()+Number(hash.get("expires_in")||3600)*1000;
+ history.replaceState(null,"",location.pathname+location.search);
+ $("login-form").hidden=true;$("setup-form").hidden=false;
+}else if(hash.has("error_description")||hash.has("access_token")){
+ history.replaceState(null,"",location.pathname+location.search);$("login-error").textContent="邀請或密碼連結無效，請聯絡管理者。";
+}
 
 </script>
 </body></html>
