@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>工務採購管理</title>
+<style>
+:root{--navy:#132e43;--navy2:#1d4154;--ink:#192e3b;--muted:#637783;--green:#087f70;--paper:#f4f7f8;--line:#dce5e8;--red:#be2837;--amber:#a96308}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #71c8ba;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.03em}h2{font-size:20px}h3{font-size:15px}.small,small{font-size:12px;color:var(--muted)}.login{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 90% 15%,#2d6266,transparent 45%),#132e43}.login-card{width:min(100%,430px);background:white;padding:40px;border-radius:18px;box-shadow:0 24px 80px #051c325e}.login-card h1{margin-top:18px}.login-card>p{margin:10px 0 30px;color:var(--muted)}.login-card form{display:grid;gap:16px}.login-card .primary{margin-top:8px;width:100%;padding:13px}.login-card .small{margin:20px 0 0}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#bdebe0;color:#0a655b;font-weight:800;font-size:23px}.sidebar{position:fixed;inset:0 auto 0 0;width:246px;background:var(--navy);color:white;padding:24px 14px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;padding:0 6px 29px}.brand strong{font-size:15px}.brand small{display:block;color:#a1bbc6;margin-top:4px}.sidebar nav{display:grid;gap:5px}.sidebar nav button{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:8px;background:none;color:#bbd0d9;padding:13px 12px;text-align:left}.sidebar nav button.active,.sidebar nav button:hover{background:#275364;color:white}.nav-symbol{font-size:19px;width:20px;text-align:center}.count{margin-left:auto;background:#3c6e7b;border-radius:12px;padding:2px 8px;font-size:11px}.account{display:flex;gap:10px;align-items:center;margin-top:auto;border-top:1px solid #ffffff20;padding:17px 6px 0}.account small{display:block;color:#bfd1d8;margin-top:3px}.avatar{border-radius:50%;background:#2e6f72;color:white;width:35px;height:35px;display:grid;place-items:center;font-weight:bold}.logout{margin-left:auto;background:transparent;border:0;color:white;font-size:24px}main{margin-left:246px;padding:30px 32px;max-width:1800px}.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:25px;gap:12px}.eyebrow{font-size:12px;color:var(--muted);margin-bottom:7px}.primary,.secondary,.danger{border:1px solid transparent;border-radius:7px;padding:9px 14px;font-weight:650;white-space:nowrap}.primary{color:white;background:var(--green)}.primary:hover{background:#066f62}.secondary{background:white;border-color:var(--line);color:var(--ink)}.danger{color:var(--red);background:#fff4f4;border-color:#f1ced2}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.metric{padding:17px 18px;background:white;border:1px solid var(--line);border-radius:10px}.metric .k{color:var(--muted);font-weight:600;font-size:13px}.metric strong{display:block;font-size:30px;letter-spacing:-.05em;margin-top:7px;font-variant-numeric:tabular-nums}.metric.red strong,.red,.error{color:var(--red)!important;font-weight:700}.metric small{display:block;margin-top:6px}.panel{border:1px solid var(--line);background:white;border-radius:10px;margin-bottom:18px;overflow:hidden}.panel-head{padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.panel-head h2{font-size:17px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar input{width:230px}.toolbar select{max-width:300px}.chip{border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px 10px;font-size:12px;color:var(--muted)}.chip.on{background:#ffe8ea;border-color:#f2bfc5;color:var(--red);font-weight:700}.table-wrap{overflow:auto;max-height:68vh}table{border-spacing:0;width:100%;text-align:left;min-width:920px}th,td{padding:12px 13px;border-bottom:1px solid #e8edef;vertical-align:middle}th{position:sticky;top:0;background:#edf3f4;color:#4d6571;z-index:1;font-size:12px;font-weight:700;white-space:nowrap}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td.name{min-width:260px;max-width:460px;font-weight:650}td.system{min-width:150px;color:#49606e;font-size:12px}td.name small{display:block;margin-top:3px;font-weight:400}tr.over{background:#fff8f8}tr:hover{background:#f6faf9}.progress{display:grid;gap:4px;min-width:110px}.progress .track{height:5px;background:#e8eef0;border-radius:5px;overflow:hidden}.progress .bar{height:100%;background:var(--green);border-radius:5px}.over .bar,.progress .bar.over{background:#d44750}.tag{border-radius:5px;background:#e8f3f0;color:#126a5d;padding:4px 7px;display:inline-block;font-size:11px;font-weight:700;white-space:nowrap}.tag.red{background:#fce7e9}.tag.amber{color:var(--amber);background:#fff1d8}.tag.gray{background:#edf1f3;color:#687b86}.empty{padding:45px 18px;text-align:center;color:var(--muted)}.notice{background:#e7f4f1;border:1px solid #b9dfd8;padding:12px 15px;color:#076f61;border-radius:8px;margin-bottom:15px}.notice.error{background:#fff0f1;border-color:#f1c3c8}.system-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:0 0 18px}.system-card{padding:11px 12px;background:white;border:1px solid var(--line);border-radius:8px;text-align:left;color:var(--ink);min-height:77px;display:grid;gap:5px}.system-card:hover,.system-card.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.system-card b{font-size:12px;line-height:1.5}.system-card small{display:flex;justify-content:space-between}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:18px}.form-grid .full{grid-column:1/-1}label{font-weight:650;display:grid;gap:7px;font-size:13px}input,select,textarea{background:#fff;color:var(--ink);border:1px solid #cbd9dc;border-radius:7px;padding:9px 11px;min-width:0;width:100%}textarea{min-height:70px;resize:vertical}input[type=number]{width:95px;text-align:right}.inline-actions{display:flex;gap:6px;flex-wrap:wrap}.inline-actions button{padding:6px 8px;font-size:12px}.submit-strip{position:sticky;bottom:12px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid #8fc8be;border-radius:10px;background:#e4f4f1;padding:14px 18px;box-shadow:0 6px 25px #0d484320}.submit-strip b{font-size:16px}.muted{color:var(--muted)}.step{display:block;font-size:12px;font-weight:600;white-space:nowrap}.step small{display:block;font-size:10px;color:var(--muted);margin:3px 0}.signature{min-width:135px}.sig-ok{color:#087f70}.workflow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;color:var(--muted);font-size:13px}.workflow span{background:white;border:1px solid var(--line);border-radius:7px;padding:8px 10px}.workflow .active{border-color:#90cbbf;color:var(--green)}dialog{border:0;border-radius:12px;padding:24px;width:min(460px,calc(100vw - 30px));color:var(--ink);box-shadow:0 16px 70px #0003}dialog::backdrop{background:#0e283960}dialog form{display:grid;gap:16px}dialog p{color:var(--muted);line-height:1.6}.dialog-actions{display:flex;justify-content:flex-end;gap:12px}@media(max-width:1120px){.sidebar{width:205px}main{margin-left:205px;padding:25px 20px}.system-grid{grid-template-columns:repeat(3,1fr)}.metrics{gap:8px}.metric{padding:13px}}@media(max-width:760px){.sidebar{position:static;width:auto;padding:12px}.brand{padding:0 4px 10px}.sidebar nav{display:flex;overflow:auto}.sidebar nav button{width:auto;white-space:nowrap;padding:8px}.nav-symbol{display:none}.account{padding:7px;margin:10px 0 0;border-top:1px solid #ffffff20}.avatar{width:26px;height:26px}main{margin:0;padding:18px 12px}.top h1{font-size:24px}.metrics{grid-template-columns:repeat(2,1fr)}.system-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.toolbar input{width:100%}.toolbar select{max-width:100%}.toolbar{width:100%}.panel-head{padding:12px}.table-wrap{max-height:65vh}.submit-strip{padding:10px}}
+
+</style>
+</head>
+<body>
+<section id="login" class="login"><div class="login-card"><div class="brand-mark">採</div><h1>工務採購管理</h1><p>合約標單 · 叫料 · 簽核</p><form id="login-form"><label>公司帳號<input type="email" id="email" required autocomplete="username" placeholder="name@company.com"></label><label>密碼<input type="password" id="password" required autocomplete="current-password"></label><button class="primary" type="submit" id="login-btn">登入系統</button><div id="login-error" role="alert" class="error"></div></form><p class="small">僅限已開通權限的員工使用。</p></div></section>
+<section id="workspace" hidden>
+<aside class="sidebar">
+<div class="brand"><span class="brand-mark">採</span><div><strong>工務採購管理</strong><small>合約標單管理</small></div></div>
+<nav id="nav"><button data-page="overview"><span class="nav-symbol">▦</span>合約品項總覽</button><button data-page="new"><span class="nav-symbol">＋</span>工務叫料申請</button><button data-page="queue"><span class="nav-symbol">✓</span>採購及主管簽核<span id="queue-count" class="count">0</span></button><button data-page="summary"><span class="nav-symbol">≡</span>品項合併統計</button><button data-page="history"><span class="nav-symbol">◷</span>操作紀錄</button></nav>
+<div class="account"><span class="avatar" id="avatar">員</span><div><strong id="user-name"></strong><small id="user-role"></small></div><button id="logout" title="登出" class="logout">↪</button></div>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">採購管理 / <span id="breadcrumb"></span></div><h1 id="page-title"></h1></div><button class="secondary" id="refresh">↻ 更新資料</button></header>
+<div id="message" role="status"></div>
+<div id="content"></div>
+</main></section>
+<dialog id="action-dialog"><form id="action-form"><h2 id="dialog-title"></h2><p id="dialog-detail"></p><label id="qty-field" hidden>採購確認數量<input type="number" min="0.001" max="1000000000" step="0.001" id="action-qty"></label><label id="note-field">備註<textarea id="action-note" maxlength="2000"></textarea></label><label id="ref-field" hidden>叫貨單號／廠商（選填）<input id="action-ref" maxlength="200"></label><div id="dialog-warning" class="error"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel-action">取消</button><button type="submit" class="primary" id="confirm-action">確認</button></div></form></dialog>
+<script>
+// Only a public Supabase project URL and publishable/anon key belong here.
+// NEVER put service_role, secret keys, staff emails, the workbook or its data here.
+window.PROCUREMENT_CONFIG = { projectUrl: "", publicKey: "" };
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const config=window.PROCUREMENT_CONFIG||{};
+const configured=typeof config.projectUrl==="string" && /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.projectUrl) && Boolean(config.publicKey);
+const session={token:"",refresh:"",expires:0};
+const labels={engineer:"工務部",buyer:"採購",manager:"主管"};
+const statuses={submitted:"待採購確認",confirmed:"待主管簽核",approved:"待正式叫貨",ordered:"已叫貨",rejected:"已退回"};
+const pages={overview:"合約品項總覽",new:"工務叫料申請",queue:"採購及主管簽核",summary:"品項合併統計",history:"操作紀錄"};
+let W=null,page="overview",filter={system:"",search:"",over:false,queue:""},cart=new Map(),form={buyer:"",manager:"",location:"",note:""},action=null,busy=false;
+const h=x=>String(x??"").replace(/[&<>"']/g,v=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[v]));
+const n=x=>Number(x)||0;
+const fmt=x=>Number(x).toLocaleString("zh-TW",{maximumFractionDigits:3});
+const stamp=x=>x?new Date(x).toLocaleString("zh-TW",{timeZone:"Asia/Taipei",hour12:false}):"";
+const amount=x=>Math.round(n(x)*1000)/1000;
+const person=id=>W?.staff.find(p=>p.id===id)?.name||"未開通帳號";
+const item=id=>W?.items.find(x=>x.id===id);
+const tag=(s,cls="")=>`<span class="tag ${cls}">${h(s)}</span>`;
+function msg(t,error=false){$("message").className=t?"notice"+(error?" error":""):"";$("message").textContent=t||"";}
+function saveSession(d){session.token=d.access_token;session.refresh=d.refresh_token;session.expires=Date.now()+d.expires_in*1000;}
+async function request(path,method="GET",body,token=session.token){
+  if(!configured)throw Error("尚未連接正式資料庫。請由管理者完成部署設定。");
+  const headers={apikey:config.publicKey,"Content-Type":"application/json"};
+  if(token)headers.Authorization="Bearer "+token;
+  const r=await fetch(config.projectUrl.replace(/\/$/,"")+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
+  const text=await r.text();let data;try{data=JSON.parse(text)}catch{data=text}
+  if(!r.ok)throw Error(data?.message||data?.error_description||data?.msg||"服務未能完成操作 ("+r.status+")");
+  return data;
+}
+async function rpc(name,body={}){
+  if(session.refresh&&Date.now()>session.expires-45000)saveSession(await request("/auth/v1/token?grant_type=refresh_token","POST",{refresh_token:session.refresh},""));
+  return request("/rest/v1/rpc/"+name,"POST",body);
+}
+function logout(){W=null;session.token="";session.refresh="";session.expires=0;cart.clear();form={buyer:"",manager:"",location:"",note:""};page="overview";filter={system:"",search:"",over:false,queue:""};$("workspace").hidden=true;$("content").replaceChildren();$("login").hidden=false;$("password").value="";}
+async function load(){W=await rpc("procurement_workspace"); if(!W?.me||!Array.isArray(W.items)||!Array.isArray(W.requests))throw Error("無公司員工權限"); render();}
+$("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-error").textContent="";$("login-btn").disabled=true;try{
+  saveSession(await request("/auth/v1/token?grant_type=password","POST",{email:$("email").value,password:$("password").value},""));
+  await load();$("login").hidden=true;$("workspace").hidden=false;$("password").value="";
+}catch(e){logout();$("login-error").textContent=e.message;}finally{$("login-btn").disabled=false;}});
+if(!configured)$("login-error").textContent="正式資料庫尚未設定，禁止登入。";
+$("logout").addEventListener("click",async()=>{try{if(session.token)await request("/auth/v1/logout","POST");}catch{}finally{logout();}});
+$("refresh").addEventListener("click",async()=>{try{await load();msg("已同步最新資料。");}catch(e){msg(e.message,true);}});
+function can(r,a){
+  const me=W.me;
+  return (a==="confirm"&&me.role==="buyer"&&me.id===r.buyer&&r.status==="submitted")
+   ||(a==="approve"&&me.role==="manager"&&me.id===r.manager&&r.status==="confirmed")
+   ||(a==="order"&&me.role==="buyer"&&me.id===r.buyer&&r.status==="approved")
+   ||(a==="reject"&&((me.role==="buyer"&&me.id===r.buyer&&r.status==="submitted")||(me.role==="manager"&&me.id===r.manager&&r.status==="confirmed")));
+}
+const projected=x=>amount(n(x.ordered)+n(x.pending));
+const over=x=>amount(projected(x)-n(x.contract_qty));
+const systems=()=>[...new Map(W.items.map(x=>[x.system_no,x.system_name])).entries()];
+function filtered(){let keyword=filter.search.trim().toLowerCase();return W.items.filter(x=>(!filter.system||String(x.system_no)===filter.system)&&(!keyword||[x.name,x.item_no,x.section,x.system_name].some(v=>String(v).toLowerCase().includes(keyword)))&&(!filter.over||over(x)>0));}
+function metric(title,value,help,red=false){return `<div class="metric ${red?"red":""}"><div class="k">${h(title)}</div><strong>${h(value)}</strong><small>${h(help)}</small></div>`;}
+function summaryMetrics(){let rows=W.items;return `<div class="metrics">${metric("合約系統",systems().length,"依原始標單分類")}${metric("合約品項",rows.length,"明細行數")}${metric("待處理叫料",W.requests.filter(r=>["submitted","confirmed","approved"].includes(r.status)).length,"尚未正式叫貨")}${metric("超額風險",rows.filter(x=>over(x)>0).length,"已叫貨＋待處理 > 合約",rows.some(x=>over(x)>0))}</div>`;}
+function systemCards(){return `<div class="system-grid">${systems().map(([id,name])=>{let rows=W.items.filter(i=>i.system_no===id),o=rows.filter(x=>over(x)>0).length;return `<button class="system-card ${filter.system===String(id)?"on":""}" data-system="${id}"><b>${h(name)}</b><small>${rows.length} 品項 ${o?`<span class="red">${o} 超額</span>`:""}</small></button>`}).join("")}</div>`;}
+function toolbar(){return `<div class="toolbar"><input id="search" placeholder="搜尋品名、項次或系統" value="${h(filter.search)}"><select id="system-filter" aria-label="系統篩選"><option value="">全部系統</option>${systems().map(([id,name])=>`<option value="${id}" ${String(id)===filter.system?"selected":""}>${h(name)}</option>`).join("")}</select><button id="over-filter" class="chip ${filter.over?"on":""}">只看超額</button></div>`;}
+function progress(x){let rate=n(x.contract_qty)>0?Math.round(n(x.ordered)/n(x.contract_qty)*100):n(x.ordered)>0?100:0;return `<div class="progress"><span class="${n(x.ordered)>n(x.contract_qty)?"red":""}">${n(x.contract_qty)===0?"—":rate+"%"}</span><div class="track"><div class="bar ${rate>100?"over":""}" style="width:${Math.min(rate,100)}%"></div></div></div>`;}
+function itemRow(x,isNew=false){
+  const o=over(x),actual=amount(n(x.ordered)-n(x.contract_qty)),remaining=amount(n(x.contract_qty)-n(x.ordered)),qty=n(cart.get(x.id)),project=amount(o+qty);
+  return `<tr class="${o>0||isNew&&project>0?"over":""}"><td class="system">${h(x.system_name)}<small><br>${h(x.item_no)} · 標單第 ${x.source_row} 列</small></td><td class="name">${h(x.name)}${x.section?`<small>${h(x.section)}</small>`:""}</td><td>${x.unit?h(x.unit):tag("待確認","amber")}</td><td class="num">${fmt(x.contract_qty)}</td><td class="num ${actual>0?"red":""}">${fmt(x.ordered)}</td><td class="num">${fmt(x.pending)}</td><td class="num ${remaining<0?"red":""}">${fmt(remaining)}</td><td class="num ${o>0?"red":""}">${o>0?"+"+fmt(o):"—"}</td>${isNew?`<td><input type="number" class="qty" data-id="${h(x.id)}" min="0" step="0.001" max="1000000000" value="${qty||""}" placeholder="0" aria-label="${h(x.name)} 本次數量" ${!x.unit?"disabled":""}><small class="forecast ${project>0?"red":""}">${project>0?"預計超額 "+fmt(project):""}</small></td>`:`<td>${progress(x)}</td>`}</tr>`;
+}
+function itemTable(isNew=false){let rows=filtered();return `<div class="panel"><div class="panel-head"><h2>標單品項 <small id="row-count">共 ${rows.length} 筆</small></h2>${toolbar()}</div><div class="table-wrap"><table><thead><tr><th>系統／項次</th><th>品名及規格</th><th>單位</th><th class="num">合約數量</th><th class="num">已叫貨</th><th class="num">待處理</th><th class="num">未叫貨</th><th class="num">超額風險</th><th>${isNew?"本次叫料":"實際叫貨率"}</th></tr></thead><tbody id="item-body">${rows.map(x=>itemRow(x,isNew)).join("")}</tbody></table>${!rows.length?'<div class="empty">沒有符合篩選條件的品項</div>':""}</div></div>`;}
+function workflow(){return '<div class="workflow"><span>工務填單</span> → <span>採購確認</span> → <span>主管簽核</span> → <span>採購叫貨</span></div>';}
+function overview(){return summaryMetrics()+systemCards()+itemTable(false);}
+function newPage(){
+  if(W.me.role!=="engineer")return '<div class="notice">只有工務部帳號可填寫叫料申請。</div>'+itemTable(false);
+  const options=(role,value)=>'<option value="">請指定人員</option>'+W.staff.filter(s=>s.active&&s.role===role).map(s=>`<option value="${h(s.id)}" ${s.id===value?"selected":""}>${h(s.name)}</option>`).join("");
+  const buyers=W.staff.filter(x=>x.active&&x.role==="buyer"),managers=W.staff.filter(x=>x.active&&x.role==="manager");
+  if(!form.buyer&&buyers.length===1)form.buyer=buyers[0].id;
+  if(!form.manager&&managers.length===1)form.manager=managers[0].id;
+  return workflow()+`<div class="panel"><div class="panel-head"><h2>本次叫料資料</h2>${tag("填單人："+W.me.name)}</div><div class="form-grid"><label>指定採購本人<select id="buyer">${options("buyer",form.buyer)}</select></label><label>指定主管本人<select id="manager">${options("manager",form.manager)}</select></label><label>施工區域／位置<input id="location" maxlength="200" placeholder="例：B1F、機房" value="${h(form.location)}"></label><label>工程備註<input id="request-note" maxlength="2000" placeholder="用途、需求時間、超額原因等" value="${h(form.note)}"></label></div></div>`+itemTable(true)+`<div class="submit-strip"><div><b id="selected-count"></b><small id="selection-warning" style="display:block"></small></div><div class="inline-actions"><button class="secondary" id="clear-cart">清空</button><button class="primary" id="submit-cart">送出叫料申請</button></div></div>`;
+}
+function signatures(r){return `<td class="signature"><span class="step">${h(person(r.requester))}<small>${stamp(r.created_at)}</small></span></td><td class="signature"><span class="step ${r.confirmed_at?"sig-ok":""}">${r.confirmed_at?"✓ ":""}${h(person(r.buyer))}<small>${r.confirmed_at?stamp(r.confirmed_at):"尚未確認"}</small></span></td><td class="signature"><span class="step ${r.approved_at?"sig-ok":""}">${r.approved_at?"✓ ":""}${h(person(r.manager))}<small>${r.approved_at?stamp(r.approved_at):"尚未簽核"}</small></span></td><td class="signature"><span class="step ${r.ordered_at?"sig-ok":""}">${r.ordered_at?"✓ "+h(person(r.buyer)):"尚未叫貨"}<small>${stamp(r.ordered_at)} ${h(r.order_ref||"")}</small></span></td>`;}
+function actions(r){let a=[["confirm","確認數量"],["approve","主管核准"],["order","登記叫貨"],["reject","退回"]].filter(([a])=>can(r,a));return a.length?a.map(([a,t])=>`<button data-action="${a}" data-request="${h(r.id)}" class="${a==="reject"?"danger":"primary"}">${t}</button>`).join(""):"🔒 唯讀";}
+function queuePage(){
+ let rows=W.requests.filter(r=>(!filter.queue||(filter.queue==="mine"?["confirm","approve","order"].some(a=>can(r,a)):r.status===filter.queue))&&(!filter.system||String(item(r.item_id)?.system_no)===filter.system)&&(!filter.search||[item(r.item_id)?.name,r.location,r.request_note].some(v=>String(v||"").includes(filter.search))));
+ return workflow()+`<div class="panel"><div class="panel-head"><h2>叫料及簽核明細 <small>${rows.length} 筆</small></h2><div class="toolbar"><select id="queue-filter"><option value="">全部狀態</option><option value="mine" ${filter.queue==="mine"?"selected":""}>待我處理</option>${Object.entries(statuses).map(([v,t])=>`<option value="${v}" ${filter.queue===v?"selected":""}>${t}</option>`).join("")}</select></div></div><div class="table-wrap"><table style="min-width:1350px"><thead><tr><th>系統、品項</th><th>位置／備註</th><th class="num">申請數量</th><th class="num">確認數量</th><th>工務填單</th><th>採購確認</th><th>主管簽核</th><th>正式叫貨</th><th>狀態</th><th>專屬操作</th></tr></thead><tbody>${rows.map(r=>{const x=item(r.item_id);const extra=x&&over(x)>0;return `<tr class="${extra?"over":""}"><td class="name">${h(x?.name)}<small>${h(x?.system_name)} · ${h(x?.unit||"待確認")}</small>${extra?tag("累計超額 "+fmt(over(x)),"red"):""}</td><td>${h(r.location||"—")}<small style="display:block">${h(r.request_note)}${r.rejection_note?"｜退回："+h(r.rejection_note):""}</small></td><td class="num">${fmt(r.requested_qty)}</td><td class="num">${r.confirmed_qty==null?"—":fmt(r.confirmed_qty)}</td>${signatures(r)}<td>${tag(statuses[r.status],r.status==="rejected"?"red":r.status==="ordered"?"":"amber")}</td><td><div class="inline-actions">${actions(r)}</div></td></tr>`}).join("")}</tbody></table>${rows.length?"":'<div class="empty">目前沒有符合條件的叫料單</div>'}</div></div>`;
+}
+function merged(){
+  const groups=new Map();
+  for(const x of W.items){
+    const key=x.name.normalize("NFKC").replace(/\s+/g," ").trim()+"|"+(x.unit||"未確認"+x.id);
+    if(!groups.has(key))groups.set(key,{name:x.name,unit:x.unit,contract:0,ordered:0,pending:0,systems:new Set(),count:0,overCount:0});
+    const z=groups.get(key);z.contract+=n(x.contract_qty);z.ordered+=n(x.ordered);z.pending+=n(x.pending);z.systems.add(x.system_name);z.count++;z.overCount+=over(x)>0?1:0;
+  }
+  return [...groups.values()];
+}
+function summaryPage(){
+ const keyword=filter.search.trim().toLowerCase(),rows=merged().filter(x=>!keyword||x.name.toLowerCase().includes(keyword)).filter(x=>!filter.over||x.overCount>0);
+ return `<div class="notice">同品名、同單位合併跨系統統計；超額仍逐筆標單判斷，不以其他系統餘量抵銷。</div><div class="panel"><div class="panel-head"><h2>各品項叫貨合併統計 <small>${rows.length} 種</small></h2><div class="toolbar"><input id="summary-search" placeholder="搜尋品項" value="${h(filter.search)}"><button id="over-filter" class="chip ${filter.over?"on":""}">只看超額</button></div></div><div class="table-wrap"><table><thead><tr><th>品名</th><th>單位</th><th>來源系統</th><th class="num">合約合計</th><th class="num">已叫貨合計</th><th class="num">待處理</th><th class="num">未叫貨</th><th class="num">超額明細</th></tr></thead><tbody>${rows.map(x=>`<tr class="${x.overCount?"over":""}"><td class="name">${h(x.name)}</td><td>${h(x.unit||"待確認")}</td><td class="system">${h([...x.systems].join("、"))}</td><td class="num">${fmt(x.contract)}</td><td class="num">${fmt(x.ordered)}</td><td class="num">${fmt(x.pending)}</td><td class="num ${x.contract-x.ordered<0?"red":""}">${fmt(x.contract-x.ordered)}</td><td class="num ${x.overCount?"red":""}">${x.overCount||"—"}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function historyPage(){return `<div class="panel"><div class="panel-head"><h2>經手人及簽核紀錄</h2><small>系統登入者及伺服器時間自動留存</small></div><div class="table-wrap"><table><thead><tr><th>時間</th><th>經手人</th><th>操作</th><th>品項</th><th class="num">數量</th><th>備註</th></tr></thead><tbody>${W.events.map(e=>{let r=W.requests.find(r=>r.id===e.request_id),x=item(r?.item_id);return `<tr><td>${stamp(e.at)}</td><td>${h(e.actor_name)}</td><td>${tag(statuses[e.event]||e.event)}</td><td>${h(x?.name)}</td><td class="num">${fmt(e.quantity)}</td><td>${h(e.note||"")}</td></tr>`}).join("")}</tbody></table>${!W.events.length?'<div class="empty">尚無操作紀錄</div>':""}</div></div>`;}
+function render(){
+ if(!W)return; $("user-name").textContent=W.me.name;$("user-role").textContent=labels[W.me.role];$("avatar").textContent=W.me.name.slice(0,1);
+ $("queue-count").textContent=W.requests.filter(r=>["confirm","approve","order"].some(a=>can(r,a))).length;
+ $("page-title").textContent=pages[page];$("breadcrumb").textContent=pages[page];
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ $("content").innerHTML=({overview,new:newPage,queue:queuePage,summary:summaryPage,history:historyPage}[page])();
+ if(page==="new"&&W.me.role==="engineer")selection();
+}
+function selectPage(p){page=p;filter={system:"",search:"",over:false,queue:""};msg("");render();}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)selectPage(b.dataset.page);});
+function selection(){if(!$("selected-count"))return;const selected=[...cart].filter(([id,q])=>n(q)>0);$("selected-count").textContent="已選 "+selected.length+" 筆品項";const risky=selected.filter(([id,q])=>item(id)&&over(item(id))+n(q)>0).length;$("selection-warning").textContent=risky?risky+" 筆預計超額，將保留紅字警示":"請確認品項和數量";$("selection-warning").className=risky?"red":"muted";$("submit-cart").disabled=!selected.length||busy;}
+$("content").addEventListener("input",e=>{
+ const t=e.target;
+ if(t.matches(".qty")){const q=Number(t.value),id=t.dataset.id; if(Number.isFinite(q)&&q>0&&q<=1e9&&Math.abs(q*1000-Math.round(q*1000))<1e-4)cart.set(id,q);else cart.delete(id);
+ const x=item(id),v=amount(over(x)+n(cart.get(id))),forecast=t.parentElement.querySelector(".forecast");forecast.textContent=v>0?"預計超額 "+fmt(v):"";forecast.classList.toggle("red",v>0);t.closest("tr").classList.toggle("over",v>0);selection();
+ }else if(t.id==="search"){
+  filter.search=t.value;const body=$("item-body"),rows=filtered();body.innerHTML=rows.map(x=>itemRow(x,page==="new"&&W.me.role==="engineer")).join("");$("row-count").textContent="共 "+rows.length+" 筆";
+ }else if(t.id==="summary-search"){filter.search=t.value;let at=t.selectionStart;render();$("summary-search").focus();$("summary-search").setSelectionRange(at,at);
+ }else if(t.id==="location")form.location=t.value;else if(t.id==="request-note")form.note=t.value;
+});
+$("content").addEventListener("change",e=>{const t=e.target;if(t.id==="system-filter"){filter.system=t.value;render();}if(t.id==="queue-filter"){filter.queue=t.value;render();}if(t.id==="buyer")form.buyer=t.value;if(t.id==="manager")form.manager=t.value;});
+$("content").addEventListener("click",async e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.system){filter.system=filter.system===t.dataset.system?"":t.dataset.system;render();return;}
+ if(t.id==="over-filter"){filter.over=!filter.over;render();return;}
+ if(t.id==="clear-cart"){cart.clear();render();return;}
+ if(t.id==="submit-cart"){
+  if(busy)return;if(!form.buyer||!form.manager){msg("請指定採購及主管本人。",true);return;}
+  busy=true;selection();try{await rpc("procurement_submit",{p_lines:[...cart].filter(([id,q])=>q>0).map(([id,q])=>({item_id:id,qty:q})),p_buyer:form.buyer,p_manager:form.manager,p_location:form.location,p_note:form.note});cart.clear();form.location="";form.note="";await load();selectPage("queue");msg("已送出，等待指定採購本人確認。");}catch(err){msg(err.message,true);}finally{busy=false;selection();}return;
+ }
+ if(t.dataset.action){const r=W.requests.find(r=>r.id===t.dataset.request),a=t.dataset.action;if(!r||!can(r,a))return;action={r,a};const x=item(r.item_id);
+ $("dialog-title").textContent={confirm:"採購確認",approve:"主管簽核",order:"正式叫貨登記",reject:"退回叫料"}[a];$("dialog-detail").textContent=x.name+"｜申請 "+fmt(r.requested_qty)+" "+(x.unit||"")+"｜採購確認 "+(r.confirmed_qty==null?"—":fmt(r.confirmed_qty));
+ $("qty-field").hidden=a!=="confirm";$("action-qty").value=r.requested_qty;$("action-qty").required=a==="confirm";
+ $("note-field").hidden=a==="order";$("action-note").required=a==="reject";$("action-note").value="";$("ref-field").hidden=a!=="order";$("action-ref").value="";
+ $("dialog-warning").textContent=over(x)>0?"注意：含待處理數量已超出合約 "+fmt(over(x))+" "+(x.unit||""):"";$("action-dialog").showModal();
+ }
+});
+$("action-qty").addEventListener("input",()=>{if(!action||action.a!=="confirm")return;const x=item(action.r.item_id),delta=amount(over(x)-n(action.r.requested_qty)+n($("action-qty").value));$("dialog-warning").textContent=delta>0?"注意：確認後預計超額 "+fmt(delta)+" "+(x.unit||""):"";});
+$("cancel-action").addEventListener("click",()=>{$("action-dialog").close();action=null;});
+$("action-form").addEventListener("submit",async e=>{e.preventDefault();if(!action||busy)return;busy=true;$("confirm-action").disabled=true;try{let {r,a}=action;await rpc("procurement_action",{p_id:r.id,p_action:a,p_qty:a==="confirm"?Number($("action-qty").value):null,p_note:$("action-note").value,p_order_ref:$("action-ref").value});$("action-dialog").close();action=null;await load();msg("操作完成，已記錄登入者與伺服器時間。");}catch(err){$("dialog-warning").textContent=err.message;}finally{busy=false;$("confirm-action").disabled=false;}});
+
+</script>
+</body></html>
