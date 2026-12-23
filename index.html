@@ -14,7 +14,7 @@
 <section id="workspace" hidden>
 <aside class="sidebar">
 <div class="brand"><span class="brand-mark">採</span><div><strong>工務採購管理</strong><small>合約標單管理</small></div></div>
-<nav id="nav"><button data-page="overview"><span class="nav-symbol">▦</span>合約品項總覽</button><button data-page="new"><span class="nav-symbol">＋</span>工務叫料申請</button><button data-page="queue"><span class="nav-symbol">✓</span>採購及主管簽核<span id="queue-count" class="count">0</span></button><button data-page="summary"><span class="nav-symbol">≡</span>品項合併統計</button><button data-page="history"><span class="nav-symbol">◷</span>操作紀錄</button></nav>
+<nav id="nav"><button data-page="overview"><span class="nav-symbol">▦</span>合約品項總覽</button><button data-page="new"><span class="nav-symbol">＋</span>工務叫料申請</button><button data-page="queue"><span class="nav-symbol">✓</span>採購及主管簽核<span id="queue-count" class="count">0</span></button><button data-page="summary"><span class="nav-symbol">≡</span>品項合併統計</button><button id="admin-nav" data-page="admin" hidden><span class="nav-symbol">⚙</span>員工帳號管理</button><button data-page="history"><span class="nav-symbol">◷</span>操作紀錄</button></nav>
 <div class="account"><span class="avatar" id="avatar">員</span><div><strong id="user-name"></strong><small id="user-role"></small></div><button id="logout" title="登出" class="logout">↪</button></div>
 </aside>
 <main>
@@ -34,9 +34,10 @@ const $=id=>document.getElementById(id);
 const config=window.PROCUREMENT_CONFIG||{};
 const configured=typeof config.projectUrl==="string" && /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.projectUrl) && Boolean(config.publicKey);
 const session={token:"",refresh:"",expires:0};
-const labels={engineer:"工務部",buyer:"採購",manager:"主管"};
+const labels={engineer:"工務部",buyer:"採購",manager:"主管",admin:"管理者"};
 const statuses={submitted:"待採購確認",confirmed:"待主管簽核",approved:"待正式叫貨",ordered:"已叫貨",rejected:"已退回"};
-const pages={overview:"合約品項總覽",new:"工務叫料申請",queue:"採購及主管簽核",summary:"品項合併統計",history:"操作紀錄"};
+const pages={overview:"合約品項總覽",new:"工務叫料申請",queue:"採購及主管簽核",summary:"品項合併統計",history:"操作紀錄",admin:"員工帳號管理"};
+let adminStaff=[];
 let W=null,page="overview",filter={system:"",search:"",over:false,queue:""},cart=new Map(),form={buyer:"",manager:"",location:"",note:""},action=null,busy=false;
 const h=x=>String(x??"").replace(/[&<>"']/g,v=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[v]));
 const n=x=>Number(x)||0;
@@ -61,8 +62,8 @@ async function rpc(name,body={}){
   if(session.refresh&&Date.now()>session.expires-45000)saveSession(await request("/auth/v1/token?grant_type=refresh_token","POST",{refresh_token:session.refresh},""));
   return request("/rest/v1/rpc/"+name,"POST",body);
 }
-function logout(){W=null;session.token="";session.refresh="";session.expires=0;cart.clear();form={buyer:"",manager:"",location:"",note:""};page="overview";filter={system:"",search:"",over:false,queue:""};$("workspace").hidden=true;$("content").replaceChildren();$("login").hidden=false;$("password").value="";}
-async function load(){W=await rpc("procurement_workspace"); if(!W?.me||!Array.isArray(W.items)||!Array.isArray(W.requests))throw Error("無公司員工權限"); render();}
+function logout(){W=null;adminStaff=[];session.token="";session.refresh="";session.expires=0;cart.clear();form={buyer:"",manager:"",location:"",note:""};page="overview";filter={system:"",search:"",over:false,queue:""};$("workspace").hidden=true;$("content").replaceChildren();$("login").hidden=false;$("password").value="";}
+async function load(){W=await rpc("procurement_workspace"); if(!W?.me||!Array.isArray(W.items)||!Array.isArray(W.requests))throw Error("無公司員工權限"); if(W.me.role==="admin")adminStaff=await rpc("procurement_admin_staff");else adminStaff=[];render();}
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-error").textContent="";$("login-btn").disabled=true;try{
   saveSession(await request("/auth/v1/token?grant_type=password","POST",{email:$("email").value,password:$("password").value},""));
   await load();$("login").hidden=true;$("workspace").hidden=false;$("password").value="";
@@ -121,12 +122,16 @@ function summaryPage(){
  return `<div class="notice">同品名、同單位合併跨系統統計；超額仍逐筆標單判斷，不以其他系統餘量抵銷。</div><div class="panel"><div class="panel-head"><h2>各品項叫貨合併統計 <small>${rows.length} 種</small></h2><div class="toolbar"><input id="summary-search" placeholder="搜尋品項" value="${h(filter.search)}"><button id="over-filter" class="chip ${filter.over?"on":""}">只看超額</button></div></div><div class="table-wrap"><table><thead><tr><th>品名</th><th>單位</th><th>來源系統</th><th class="num">合約合計</th><th class="num">已叫貨合計</th><th class="num">待處理</th><th class="num">未叫貨</th><th class="num">超額明細</th></tr></thead><tbody>${rows.map(x=>`<tr class="${x.overCount?"over":""}"><td class="name">${h(x.name)}</td><td>${h(x.unit||"待確認")}</td><td class="system">${h([...x.systems].join("、"))}</td><td class="num">${fmt(x.contract)}</td><td class="num">${fmt(x.ordered)}</td><td class="num">${fmt(x.pending)}</td><td class="num ${x.contract-x.ordered<0?"red":""}">${fmt(x.contract-x.ordered)}</td><td class="num ${x.overCount?"red":""}">${x.overCount||"—"}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
 function historyPage(){return `<div class="panel"><div class="panel-head"><h2>經手人及簽核紀錄</h2><small>系統登入者及伺服器時間自動留存</small></div><div class="table-wrap"><table><thead><tr><th>時間</th><th>經手人</th><th>操作</th><th>品項</th><th class="num">數量</th><th>備註</th></tr></thead><tbody>${W.events.map(e=>{let r=W.requests.find(r=>r.id===e.request_id),x=item(r?.item_id);return `<tr><td>${stamp(e.at)}</td><td>${h(e.actor_name)}</td><td>${tag(statuses[e.event]||e.event)}</td><td>${h(x?.name)}</td><td class="num">${fmt(e.quantity)}</td><td>${h(e.note||"")}</td></tr>`}).join("")}</tbody></table>${!W.events.length?'<div class="empty">尚無操作紀錄</div>':""}</div></div>`;}
+function adminPage(){
+ if(W.me.role!=="admin")return '<div class="notice error">僅限管理者。</div>';
+ return `<div class="notice">管理者可指定員工角色及停用權限，但不可代簽，也不可提升其他帳號為管理者。新增登入身分請先由系統擁有者於 <a href="https://supabase.com/dashboard/project/yiqgvsblxedaqarnwcwv/auth/users" target="_blank" rel="noopener noreferrer">帳號管理後台</a> 寄送邀請。</div><div class="panel"><div class="panel-head"><h2>員工帳號與權限</h2><small>修改後立即套用至伺服器</small></div><div class="table-wrap"><table><thead><tr><th>登入電子郵件</th><th>姓名</th><th>身分</th><th>狀態</th><th>儲存</th></tr></thead><tbody>${adminStaff.map(x=>`<tr data-staff="${h(x.id)}"><td>${h(x.email)}<small style="display:block">${x.confirmed?"已確認":"等待本人開通信箱"}</small></td><td><input maxlength="120" aria-label="姓名" data-field="name" value="${h(x.name||'')}" ${x.role==='admin'?'disabled':''}></td><td>${x.role==='admin'?tag('管理者'):`<select data-field="role" aria-label="員工角色">${Object.entries(labels).filter(([k])=>k!=='admin').map(([k,v])=>`<option value="${k}" ${x.role===k?'selected':''}>${v}</option>`).join('')}</select>`}</td><td>${x.role==='admin'?tag('啟用'):`<select data-field="active" aria-label="權限狀態"><option value="true" ${x.active?'selected':''}>啟用</option><option value="false" ${!x.active?'selected':''}>停用</option></select>`}</td><td>${x.role==='admin'?'🔒 唯讀':`<button class="primary" data-save-staff="${h(x.id)}">儲存</button>`}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
 function render(){
- if(!W)return; $("user-name").textContent=W.me.name;$("user-role").textContent=labels[W.me.role];$("avatar").textContent=W.me.name.slice(0,1);
+ if(!W)return; $("admin-nav").hidden=W.me.role!=="admin"; $("user-name").textContent=W.me.name;$("user-role").textContent=labels[W.me.role];$("avatar").textContent=W.me.name.slice(0,1);
  $("queue-count").textContent=W.requests.filter(r=>["confirm","approve","order"].some(a=>can(r,a))).length;
  $("page-title").textContent=pages[page];$("breadcrumb").textContent=pages[page];
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- $("content").innerHTML=({overview,new:newPage,queue:queuePage,summary:summaryPage,history:historyPage}[page])();
+ $("content").innerHTML=({overview,new:newPage,queue:queuePage,summary:summaryPage,history:historyPage,admin:adminPage}[page])();
  if(page==="new"&&W.me.role==="engineer")selection();
 }
 function selectPage(p){page=p;filter={system:"",search:"",over:false,queue:""};msg("");render();}
@@ -144,6 +149,13 @@ $("content").addEventListener("input",e=>{
 $("content").addEventListener("change",e=>{const t=e.target;if(t.id==="system-filter"){filter.system=t.value;render();}if(t.id==="queue-filter"){filter.queue=t.value;render();}if(t.id==="buyer")form.buyer=t.value;if(t.id==="manager")form.manager=t.value;});
 $("content").addEventListener("click",async e=>{
  const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.saveStaff){
+  if(busy||W.me.role!=="admin")return;
+  let tr=t.closest("tr"),name=tr.querySelector('[data-field="name"]').value.trim(),role=tr.querySelector('[data-field="role"]').value,active=tr.querySelector('[data-field="active"]').value==="true";
+  if(!name){msg("請填寫員工姓名。",true);return;}
+  busy=true;t.disabled=true;
+  try{await rpc("procurement_admin_set_staff",{p_user:t.dataset.saveStaff,p_name:name,p_role:role,p_active:active});await load();msg("已儲存員工權限。");}catch(err){msg(err.message,true);}finally{busy=false;t.disabled=false;}return;
+ }
  if(t.dataset.system){filter.system=filter.system===t.dataset.system?"":t.dataset.system;render();return;}
  if(t.id==="over-filter"){filter.over=!filter.over;render();return;}
  if(t.id==="clear-cart"){cart.clear();render();return;}
